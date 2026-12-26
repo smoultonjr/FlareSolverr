@@ -1,5 +1,8 @@
 # Changelog
 
+## v3.5.3 (2026/12/26)
+* Fix indentation in click_verify that prevented the service from starting
+
 ## v3.5.2 (2026/09/12)
 * Update build_package.py
 * Disable breaking Local Network Access Checks popup

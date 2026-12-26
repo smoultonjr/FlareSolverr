@@ -260,7 +260,7 @@ def _resolve_challenge(req: V1RequestBase, method: str) -> ChallengeResolutionT:
 
 
 def click_verify(driver: WebDriver, num_tabs: int = 1):
-        if click_checkbox(driver):
+    if click_checkbox(driver):
         return
 
     # the widget can't be inspected, try with the keyboard
