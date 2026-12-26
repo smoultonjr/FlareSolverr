@@ -8,12 +8,15 @@ on:
 jobs:
   tag-release:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
       - name: Auto tag
         uses: Klemensas/action-autotag@stable
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          GITHUB_TOKEN: "${{ secrets.GH_PAT }}"
           tag_prefix: "v"
