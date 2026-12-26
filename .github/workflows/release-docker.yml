@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       image_tag:
-        description: Release tag to build (for example, v3.5.3)
+        description: Release tag to build (for example, v3.5.4)
         required: true
         type: string
 

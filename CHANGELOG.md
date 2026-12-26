@@ -1,5 +1,8 @@
 # Changelog
 
+## v3.5.4 (2026/12/26)
+* Copy ChromeDriver to an app-owned writable file before patching
+
 ## v3.5.3 (2026/12/26)
 * Fix indentation in click_verify that prevented the service from starting
 

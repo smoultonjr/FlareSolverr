@@ -37,8 +37,9 @@ RUN dpkg -i /libgl1-mesa-dri.deb \
     && rm -f /usr/lib/x86_64-linux-gnu/mfx/* \
     # Create flaresolverr user
     && useradd --home-dir /app --shell /bin/sh flaresolverr \
-    && mv /usr/bin/chromedriver chromedriver \
+    && cp -L /usr/bin/chromedriver chromedriver \
     && chown -R flaresolverr:flaresolverr . \
+    && chmod u+rwX chromedriver \
     # Create config dir
     && mkdir /config \
     && chown flaresolverr:flaresolverr /config
@@ -67,17 +68,17 @@ ENTRYPOINT ["/usr/bin/dumb-init", "--"]
 CMD ["/usr/local/bin/python", "-u", "/app/flaresolverr.py"]
 
 # Local build
-# docker build -t ngosang/flaresolverr:3.5.3 .
-# docker run -p 8191:8191 ngosang/flaresolverr:3.5.3
+# docker build -t ngosang/flaresolverr:3.5.4 .
+# docker run -p 8191:8191 ngosang/flaresolverr:3.5.4
 
 # Multi-arch build
 # docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 # docker buildx create --use
-# docker buildx build -t ngosang/flaresolverr:3.5.3 --platform linux/386,linux/amd64,linux/arm/v7,linux/arm64/v8 .
+# docker buildx build -t ngosang/flaresolverr:3.5.4 --platform linux/386,linux/amd64,linux/arm/v7,linux/arm64/v8 .
 #   add --push to publish in DockerHub
 
 # Test multi-arch build
 # docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
 # docker buildx create --use
-# docker buildx build -t ngosang/flaresolverr:3.5.3 --platform linux/arm/v7 --load .
-# docker run -p 8191:8191 --platform linux/arm/v7 ngosang/flaresolverr:3.5.3
+# docker buildx build -t ngosang/flaresolverr:3.5.4 --platform linux/arm/v7 --load .
+# docker run -p 8191:8191 --platform linux/arm/v7 ngosang/flaresolverr:3.5.4
